@@ -1,695 +1,776 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaFix Plumbing & Heating | Reliable Plumbing Solutions (Demo)</title>
-  <meta name="description" content="AquaFix Plumbing & Heating provides reliable plumbing, emergency leak repairs, drain cleaning, boiler servicing, and water heater installations. Request a free quote today." />
-  <link rel="stylesheet" href="style.css">
-  
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECH CLAIN | Technology. Creativity. Digital Growth.</title>
+<meta name="description" content="TECH CLAIN is a digital agency building modern websites, intelligent AI solutions and strategic SEO for businesses.">
+<meta name="theme-color" content="#008000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS: change the palette here, everything follows ===== */
+:root{
+  --bg:#FFFFFF;        /* main page background */
+  --bg2:#F4F7F4;      /* secondary / alternate sections */
+  --surface:#FFFFFF;  /* cards */
+  --ink:#0F1A14;      /* primary text + dark bands */
+  --muted:#566860;    /* secondary text */
+  --line:#E1E8E3;    /* borders */
+  --line2:#C9D4CD;   /* stronger borders / placeholder lines */
+  --accent:#008000;   /* accent + buttons */
+  --accent-d:#006400; /* accent hover */
+  --accent-soft:#E5F1E5;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.logo{font-family:'Sora',sans-serif;line-height:1.2;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul,ol{list-style:none}
+svg{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.container{width:min(1160px,92%);margin:0 auto}
+section{padding:96px 0}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:700}
+h2{font-size:clamp(1.7rem,3.3vw,2.5rem);margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:8px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}.center .eyebrow{justify-content:center}
+.section-head{margin-bottom:52px}
+ 
+/* Pages + transitions */
+.page{display:none}
+.page.active{display:block;animation:pagein .5s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ 
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.logo-mark svg{width:16px;height:16px}
+.nav-right{display:flex;align-items:center;gap:34px}
+.nav ul{display:flex;align-items:center;gap:30px}
+.nav ul a{color:var(--muted);font-size:.95rem;font-weight:500;position:relative;padding:6px 0;transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav ul a:hover,.nav ul a.active{color:var(--ink)}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+.nav .btn{padding:10px 20px;font-size:.9rem}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
+.menu-btn svg{width:26px;height:26px}
+ 
+/* Buttons */
+.btn{display:inline-block;padding:14px 28px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;font-family:inherit;line-height:1.4}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-d);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,128,0,.22)}
+.btn-outline{border-color:var(--line2);color:var(--ink);background:var(--surface)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+ 
+/* Hero */
+.hero{padding:88px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-label{display:block;color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.12em;margin-bottom:18px}
+.hero h1{margin-bottom:22px}
+.positioning{margin-top:30px;color:var(--muted);font-size:.9rem;font-weight:500}
+.hero-art{filter:drop-shadow(0 24px 36px rgba(15,26,20,.12))}
+.hero-art svg,.mock svg{width:100%;height:auto}
+.page-hero{padding:80px 0 64px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.page-hero h1{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:16px;max-width:820px}
+ 
+/* Mock SVG palette */
+.m-win{fill:var(--surface);stroke:var(--line2);stroke-width:1.5}
+.m-bar{fill:var(--bg2)}
+.m-mut{fill:var(--line2)}
+.m-ink{fill:var(--ink)}
+.m-acc{fill:var(--accent)}
+.m-soft{fill:var(--accent-soft)}
+.m-card{fill:var(--bg2);stroke:var(--line);stroke-width:1}
+.m-sa{stroke:var(--accent);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.m-sm{stroke:var(--line2);fill:none;stroke-width:1.5;stroke-linecap:round}
+.m-txt{font-family:'Inter',sans-serif;font-size:9px;fill:var(--muted);font-weight:600}
+ 
+/* Cards */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.g-auto{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(15,26,20,.08)}
+.card p{color:var(--muted);font-size:.95rem}
+.icon-box{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+.icon-box svg{width:24px;height:24px}
+.closing{margin-top:40px;text-align:center;color:var(--muted)}
+.closing a,.link{color:var(--accent);font-weight:600}
+.link{display:inline-block;margin-top:14px;transition:transform .2s}
+.link:hover{transform:translateX(4px)}
+ 
+/* Capabilities */
+.cap-card{padding:0;overflow:hidden}
+.cap-card .mock{padding:20px 20px 0;background:var(--bg2);border-bottom:1px solid var(--line)}
+.cap-card .mock svg{margin-bottom:-1px}
+.cap-body{padding:26px 28px 30px}
+.num{font-family:'Sora';font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px;display:block}
+ 
+/* Work */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px}
+.filter{background:var(--surface);border:1px solid var(--line2);color:var(--muted);font:inherit;font-size:.9rem;font-weight:500;padding:8px 18px;border-radius:99px;cursor:pointer;transition:.2s}
+.filter:hover{border-color:var(--accent);color:var(--accent)}
+.filter.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.work-card .mock{padding:18px 18px 0;background:var(--bg2);border-bottom:1px solid var(--line)}
+.work-card .mock svg{margin-bottom:-1px}
+.work-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.work-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-size:.78rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 12px;border-radius:99px}
+.badge{font-size:.75rem;color:var(--muted);border:1px solid var(--line2);padding:2px 10px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.chips span{font-size:.78rem;border:1px solid var(--line2);padding:3px 12px;border-radius:99px;color:var(--muted);background:var(--surface)}
+.note{color:var(--muted);font-size:.85rem;margin-top:30px;text-align:center}
+ 
+/* Why */
+.why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.why-side{position:sticky;top:110px}
+.why-list li{display:flex;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
+.why-list li:first-child{border-top:1px solid var(--line)}
+.why-list .n{font-family:'Sora';font-weight:700;color:var(--accent);font-size:1.05rem;min-width:34px}
+.why-list p{color:var(--muted);font-size:.95rem}
+ 
+/* Stack */
+.stack-card h3{display:flex;align-items:center;gap:10px;font-size:1.05rem}
+.stack-card .chips{padding-top:6px;margin-top:10px}
+ 
+/* Process timeline */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:var(--line2)}
+.step{position:relative}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:.9rem;position:relative;z-index:1;margin-bottom:18px;transition:background .25s,color .25s}
+.step:hover .dot{background:var(--accent);color:#fff}
+.step p{color:var(--muted);font-size:.9rem}
+ 
+/* Team */
+.team-card{padding:0;overflow:hidden}
+.photo{aspect-ratio:4/5;background:var(--accent-soft);position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s}
+.team-card:hover .photo img{transform:scale(1.03)}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);opacity:.5}
+.photo .ph svg{width:84px;height:84px}
+.team-body{padding:22px 24px 26px}
+.team-body h3{margin-bottom:2px}
+.role{color:var(--accent);font-size:.88rem;font-weight:600}
+.btn-center{text-align:center;margin-top:44px}
+ 
+/* About */
+.profile{display:grid;grid-template-columns:.75fr 1.25fr;gap:72px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.profile:last-child{border-bottom:0}
+.profile:nth-child(even){grid-template-columns:1.25fr .75fr}
+.profile:nth-child(even) .p-photo{order:2}
+.p-photo{position:relative;max-width:380px;width:100%;margin:0 auto}
+.p-photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--accent);border-radius:20px;opacity:.35}
+.p-photo .photo{border-radius:18px;border:1px solid var(--line);z-index:1}
+.profile h3{font-size:1.6rem;margin-bottom:4px}
+.profile .intro{color:var(--muted);margin:16px 0 4px;max-width:560px}
+.profile .chips{margin-top:14px;padding-top:0}
+.text-block{max-width:760px;color:var(--muted);font-size:1.08rem}
+.mv .icon-box{width:54px;height:54px}.mv .icon-box svg{width:28px;height:28px}
+.mv h3{font-size:1.35rem}
+ 
+/* Services */
+.svc-section{scroll-margin-top:72px}
+.service{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.service.flip .s-info{order:2}
+.s-info .lead{margin-bottom:8px}
+.feat{margin-top:24px;border-top:1px solid var(--line)}
+.feat li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.feat li:hover{padding-left:10px}
+.feat li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none;margin-top:9px}
+.feat strong{display:block;font-weight:600;font-size:.98rem}
+.feat span{color:var(--muted);font-size:.9rem}
+.s-visual{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px}
+.alt .s-visual{background:var(--surface)}
+ 
+/* CTA band */
+.cta{background:var(--ink);color:#fff;text-align:center;border:0}
+.cta h2{max-width:680px;margin:0 auto 28px;color:#fff}
+.cta .btn-primary:hover{background:#00a000}
+ 
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.info-item{display:flex;gap:16px;align-items:center;padding:20px 22px;margin-bottom:16px}
+.info-item .icon-box{margin:0;flex:none}
+.info-item small{color:var(--muted);display:block;font-size:.8rem}
+.info-item a{font-weight:500;word-break:break-all}
+.info-item a:hover{color:var(--accent)}
+form.card:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.field{margin-bottom:20px}
+label{display:block;font-size:.88rem;margin-bottom:8px;font-weight:500}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:13px 15px;font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,128,0,.14);outline:none}
+textarea{min-height:150px;resize:vertical}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#c0392b}
+.error{color:#c0392b;font-size:.8rem;margin-top:6px;display:none}
+.field.invalid .error{display:block}
+.form-status{margin-top:16px;font-size:.92rem}
+.form-status.ok{color:var(--accent)}.form-status.fail{color:#c0392b}
+.form-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+.hp{position:absolute;left:-9999px}
+ 
+/* Footer */
+footer.site{background:var(--bg2);border-top:1px solid var(--line);padding:68px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;margin-bottom:44px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:14px;max-width:340px}
+.foot-grid h4{font-size:.9rem;margin-bottom:14px}
+.foot-grid li{margin-bottom:9px;color:var(--muted);font-size:.92rem}
+.foot-grid a:hover{color:var(--accent)}
+.copy{border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
+ 
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+.reveal.card.show:hover{transform:translateY(-4px)}
+form.reveal.show:hover{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+ 
+/* Responsive */
+@media(max-width:1000px){
+.g3{grid-template-columns:repeat(2,1fr)}
+.hero-grid,.service,.contact-grid,.why-grid,.profile,.profile:nth-child(even){grid-template-columns:1fr}
+.service.flip .s-info,.profile:nth-child(even) .p-photo{order:0}
+.why-side{position:static}
+.hero-art{max-width:560px}
+.profile{gap:40px}
+.steps{grid-template-columns:1fr;gap:0}
+.steps::before{top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto}
+.step{padding:0 0 30px 66px}
+.step:last-child{padding-bottom:0}
+.dot{position:absolute;left:0;top:0;margin:0}
+}
+@media(max-width:820px){
+section{padding:68px 0}
+.menu-btn{display:block}
+.nav-right{position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:22px 4% 26px;gap:20px;border-bottom:1px solid var(--line);display:none}
+.nav-right.open{display:flex}
+.nav ul{flex-direction:column;align-items:flex-start;gap:18px}
+.g3,.g2,.foot-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-
-  <!-- Demo Top Bar Notice -->
-  <div class="demo-banner" role="region" aria-label="Demo Website Notice">
-    <div class="container demo-banner-inner">
-      <span><strong>PORTFOLIO DEMO:</strong> Sample plumbing website template. Replace sample details before live deployment.</span>
-      <a href="#contact" class="demo-banner-link">Customize For Your Business &rarr;</a>
-    </div>
-  </div>
-
-  <!-- Sticky Header & Navigation -->
-  <header class="site-header" id="header">
-    <div class="container header-inner">
-      <!-- Brand Logo -->
-      <a href="#home" class="brand-logo" aria-label="AquaFix Plumbing & Heating Home">
-        <span class="logo-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-          </svg>
-        </span>
-        <span class="logo-text">
-          <strong>AquaFix</strong>
-          <small>Plumbing &amp; Heating</small>
-        </span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link">Home</a></li>
-          <li><a href="#about" class="nav-link">About Us</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#reviews" class="nav-link">Reviews</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="mobile-nav-cta">
-          <a href="tel:+15550192834" class="btn btn-primary btn-full">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Call Now (Demo)
-          </a>
+ 
+<div id="site-header"></div>
+ 
+<main>
+ 
+<!-- ================= HOME ================= -->
+<div class="page" id="page-home" data-title="TECH CLAIN | Technology. Creativity. Digital Growth." data-desc="TECH CLAIN is a digital agency building modern websites, intelligent AI solutions and strategic SEO for businesses.">
+ 
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-label">DIGITAL TECHNOLOGY &amp; CREATIVE SOLUTIONS</span>
+        <h1>We Build Digital Solutions That Move Businesses Forward.</h1>
+        <p class="lead">From modern websites and intelligent AI solutions to strategic SEO, we help businesses transform ideas into meaningful digital experiences.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#/home/work">Explore Our Work</a>
+          <a class="btn btn-outline" href="#/contact">Let's Connect</a>
         </div>
-      </nav>
-
-      <!-- Header CTA & Mobile Toggle -->
-      <div class="header-actions">
-        <a href="tel:+15550192834" class="btn btn-accent header-call-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>Call Now</span>
-        </a>
-
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="main-nav">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
+        <p class="positioning">Technology. Creativity. Digital Growth.</p>
+      </div>
+      <div class="hero-art" data-hero aria-hidden="true"></div>
+    </div>
+  </section>
+ 
+  <section class="alt" id="problems">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Does this sound familiar?</span><h2>Business Challenges We Help Solve.</h2></div>
+      <div class="grid g3">
+        <article class="card reveal"><div class="icon-box" data-icon="monitor"></div><h3>Outdated Business Websites</h3><p>A slow, dated site that no longer reflects the quality of your business.</p></article>
+        <article class="card reveal"><div class="icon-box" data-icon="searchx"></div><h3>Poor Online Visibility</h3><p>Customers search for what you offer, but find other businesses first.</p></article>
+        <article class="card reveal"><div class="icon-box" data-icon="gear"></div><h3>Inefficient Business Processes</h3><p>Work that moves slowly because steps and tools are not connected.</p></article>
+        <article class="card reveal"><div class="icon-box" data-icon="target"></div><h3>Missed Customer Opportunities</h3><p>Enquiries and leads that go unanswered or are followed up too late.</p></article>
+        <article class="card reveal"><div class="icon-box" data-icon="clock"></div><h3>Manual Repetitive Tasks</h3><p>Hours spent on routine work that software can handle automatically.</p></article>
+        <article class="card reveal"><div class="icon-box" data-icon="design"></div><h3>Weak Digital Presence</h3><p>A brand that looks inconsistent or goes unnoticed across digital channels.</p></article>
+      </div>
+      <p class="closing reveal">These are digital problems. We design and build the solution that fixes them. <a href="#/home/capabilities">See what we build &rarr;</a></p>
+    </div>
+  </section>
+ 
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">What we do</span><h2>Our Digital Capabilities.</h2><p class="lead">Four disciplines, designed around how your business actually runs.</p></div>
+      <div class="grid g2">
+        <article class="card cap-card reveal"><div class="mock" data-mock="dash"></div><div class="cap-body"><span class="num">01</span><h3>Web Development</h3><p>Fast, scalable websites and web applications built with modern technologies and clean, maintainable code.</p><a class="link" href="#/services/web-development">View service details &rarr;</a></div></article>
+        <article class="card cap-card reveal"><div class="mock" data-mock="wire"></div><div class="cap-body"><span class="num">02</span><h3>Web Design &amp; UI/UX</h3><p>Clear, modern interfaces planned around real users, from first sketch to polished responsive design.</p><a class="link" href="#/services/web-design">View service details &rarr;</a></div></article>
+        <article class="card cap-card reveal"><div class="mock" data-mock="flow"></div><div class="cap-body"><span class="num">03</span><h3>AI Solutions &amp; Automation</h3><p>AI agents, chatbots and n8n workflows that take repetitive work off your team and keep processes moving.</p><a class="link" href="#/services/ai-solutions">View service details &rarr;</a></div></article>
+        <article class="card cap-card reveal"><div class="mock" data-mock="seo"></div><div class="cap-body"><span class="num">04</span><h3>Search Engine Optimization</h3><p>Technical, on-page and off-page SEO that helps the right customers find your business online.</p><a class="link" href="#/services/seo-optimization">View service details &rarr;</a></div></article>
       </div>
     </div>
-  </header>
-
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-bg-overlay"></div>
-      <div class="container hero-content">
-        <div class="hero-text reveal">
-          <span class="badge-pill">Residential &amp; Commercial Plumbing Demo</span>
-          <h1>Reliable Plumbing Solutions. Anytime You Need Us.</h1>
-          <p class="hero-subtitle">Professional plumbing and heating services you can trust. Fast response, quality workmanship, and customer-first service.</p>
-          
-          <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary btn-lg">Request a Free Quote</a>
-            <a href="tel:+15550192834" class="btn btn-outline-light btn-lg">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Call Now: (555) 019-2834
-            </a>
-          </div>
-
-          <div class="hero-trust-strip">
-            <div class="trust-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Upfront Transparent Quotes</span>
-            </div>
-            <div class="trust-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Rapid Local Dispatch</span>
-            </div>
-            <div class="trust-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Clean &amp; Respectful Technicians</span>
-            </div>
-          </div>
-        </div>
+  </section>
+ 
+  <section class="alt" id="work">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Selected work</span><h2>Digital Experiences We've Built.</h2><p class="lead">Concept projects that show the kinds of products we design and build.</p></div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter on" data-f="all" aria-pressed="true">All</button>
+        <button class="filter" data-f="Web Development" aria-pressed="false">Web Development</button>
+        <button class="filter" data-f="Web Design" aria-pressed="false">Web Design</button>
+        <button class="filter" data-f="AI &amp; Automation" aria-pressed="false">AI &amp; Automation</button>
+        <button class="filter" data-f="SEO" aria-pressed="false">SEO</button>
       </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Our Expertise</span>
-          <h2>Comprehensive Plumbing &amp; Heating Services</h2>
-          <p>From urgent burst pipe repairs to full bathroom installations and boiler maintenance, we deliver lasting solutions for homes and businesses.</p>
-        </div>
-
-        <div class="services-grid">
-          <!-- Card 1: Emergency Plumbing -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=800&q=80" alt="Plumber repairing an urgent pipe leak" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Emergency Plumbing</h3>
-              <p>Rapid response when water damage threatens your property. Our team isolates and resolves urgent plumbing failures cleanly.</p>
-              <ul class="service-bullets">
-                <li>24/7 Emergency Callouts (Demo)</li>
-                <li>Burst Pipe Repair</li>
-                <li>Water Leak Repair</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Emergency Plumbing">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 2: Drain Cleaning -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80" alt="Technician inspecting drainage system" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Drain Cleaning</h3>
-              <p>Restore full flow to slow or backed-up drains using modern clearing equipment without damaging your pipework.</p>
-              <ul class="service-bullets">
-                <li>Blocked Drains</li>
-                <li>Drain Unblocking</li>
-                <li>Sewer Line Services</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Drain Cleaning">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 3: Bathroom Plumbing -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Modern luxury bathroom sink and faucet installation" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/><path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Bathroom Plumbing</h3>
-              <p>Precision fixture upgrades and repairs for bathrooms, utility rooms, and kitchens with neat, watertight finishes.</p>
-              <ul class="service-bullets">
-                <li>Toilet Installation</li>
-                <li>Tap &amp; Faucet Repair</li>
-                <li>Shower Installation</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Bathroom Plumbing">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 4: Water Heater Services -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Plumber installing copper piping on a water heater" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Water Heater Services</h3>
-              <p>Consistent, energy-efficient hot water on demand. We service and install both tank and tankless water heating systems.</p>
-              <ul class="service-bullets">
-                <li>Water Heater Installation</li>
-                <li>Water Heater Repair</li>
-                <li>Hot Water Solutions</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Water Heater Services">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 5: Heating Services -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Heating engineer servicing boiler controls" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Heating Services</h3>
-              <p>Keep your home warm and efficient year-round with reliable boiler diagnostics, radiator balancing, and heating upgrades.</p>
-              <ul class="service-bullets">
-                <li>Boiler Repair</li>
-                <li>Central Heating</li>
-                <li>Radiator Installation</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Heating Services">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 6: Pipe Installation & Repair -->
-          <article class="service-card reveal">
-            <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=800&q=80" alt="Clean copper water supply pipes and valves" loading="lazy" />
-              <div class="service-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              </div>
-            </div>
-            <div class="service-body">
-              <h3>Pipe Installation &amp; Repair</h3>
-              <p>Targeted leak detection and durable repiping using high-grade copper and PEX materials built for decades of performance.</p>
-              <ul class="service-bullets">
-                <li>Pipe Replacement</li>
-                <li>Leak Detection</li>
-                <li>Water Line Installation</li>
-              </ul>
-              <button type="button" class="btn-link select-service-btn" data-service="Pipe Installation & Repair">
-                Learn More &amp; Get Quote <span>&rarr;</span>
-              </button>
-            </div>
-          </article>
-        </div>
+      <div class="grid g3" id="work-grid">
+        <article class="card work-card reveal" data-cat="Web Design"><div class="mock" data-mock="site"></div><div class="work-body"><div class="work-meta"><span class="tag">Web Design</span><span class="badge">Concept &middot; Sample data</span></div><h3>Business Website Concept</h3><p>A clean company website layout with clear messaging, service sections and a simple enquiry flow.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+        <article class="card work-card reveal" data-cat="Web Development"><div class="mock" data-mock="shop"></div><div class="work-body"><div class="work-meta"><span class="tag">Web Development</span><span class="badge">Concept &middot; Sample data</span></div><h3>E-commerce Store Concept</h3><p>A product-led storefront with category browsing, product cards and a straightforward ordering flow.</p><div class="chips"><span>React</span><span>Node.js</span><span>Express</span></div></div></article>
+        <article class="card work-card reveal" data-cat="Web Development"><div class="mock" data-mock="dash"></div><div class="work-body"><div class="work-meta"><span class="tag">Web Development</span><span class="badge">Concept &middot; Sample data</span></div><h3>Operations Dashboard Concept</h3><p>An admin dashboard layout for tracking requests, activity and team workload in one place.</p><div class="chips"><span>React</span><span>Node.js</span><span>Express</span></div></div></article>
+        <article class="card work-card reveal" data-cat="AI &amp; Automation"><div class="mock" data-mock="flow"></div><div class="work-body"><div class="work-meta"><span class="tag">AI &amp; Automation</span><span class="badge">Concept &middot; Sample data</span></div><h3>Lead Qualification Workflow Concept</h3><p>A workflow that captures an enquiry, scores it with AI and routes it to the right follow-up.</p><div class="chips"><span>n8n</span><span>OpenAI</span><span>AI APIs</span></div></div></article>
+        <article class="card work-card reveal" data-cat="AI &amp; Automation"><div class="mock" data-mock="chat"></div><div class="work-body"><div class="work-meta"><span class="tag">AI &amp; Automation</span><span class="badge">Concept &middot; Sample data</span></div><h3>AI Chat Assistant Concept</h3><p>A website assistant that answers common questions from business information and hands over to a person.</p><div class="chips"><span>OpenAI</span><span>Gemini</span><span>AI APIs</span></div></div></article>
+        <article class="card work-card reveal" data-cat="SEO"><div class="mock" data-mock="seo"></div><div class="work-body"><div class="work-meta"><span class="tag">SEO</span><span class="badge">Concept &middot; Sample data</span></div><h3>SEO Reporting Dashboard Concept</h3><p>A reporting view that brings search and traffic data together into clear next actions.</p><div class="chips"><span>Google Search Console</span><span>Google Analytics</span></div></div></article>
       </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section class="section why-us-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">The AquaFix Standard</span>
-          <h2>Why Homeowners &amp; Businesses Choose Us</h2>
-          <p>We combine technical mastery with clear communication so you never have to worry about surprise fees or messy workmanship.</p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Experienced Professionals</h3>
-            <p>Skilled plumbing and heating specialists trained to diagnose root causes quickly and fix issues right the first time.</p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <h3>Reliable Service</h3>
-            <p>Punctual arrival windows, real-time status updates, and fully stocked service vehicles ready for immediate repairs.</p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <h3>Transparent Pricing</h3>
-            <p>Clear, itemized estimates provided before any work begins—no hidden callout surprises or vague hourly padding.</p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Quality Workmanship</h3>
-            <p>We use industry-leading parts, protect your floors and fixtures during every visit, and leave your space spotless.</p>
-          </div>
-        </div>
+      <p class="note">All projects shown are concept designs with sample data. They are not client projects, and no client names or results are implied.</p>
+    </div>
+  </section>
+ 
+  <section id="why">
+    <div class="container why-grid">
+      <div class="why-side reveal">
+        <span class="eyebrow">Approach</span>
+        <h2>Why Choose TECH CLAIN</h2>
+        <p class="lead">Business goals first, technology as the means to reach them.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="#/contact">Let's Connect</a></div>
       </div>
-    </section>
-
-    <!-- About Us Section -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="about-image-col reveal">
-          <div class="about-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" alt="Professional AquaFix plumber smiling with tools" loading="lazy" />
-            <div class="about-floating-card">
-              <span class="floating-badge">Demo Profile</span>
-              <strong>Customer-First Care</strong>
-              <p>Clean workmanship &amp; honest advice on every job.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-text-col reveal">
-          <span class="section-tag">About AquaFix Plumbing &amp; Heating</span>
-          <h2>Dedicated to Keeping Your Water &amp; Heating Running Smoothly</h2>
-          <p>AquaFix Plumbing &amp; Heating was built on a straightforward promise: show up on time, explain the problem in plain English, and deliver lasting repairs at a fair price.</p>
-          <p>Whether you are dealing with an unexpected pipe leak, upgrading an outdated water heater, or planning a complete bathroom remodel, our technicians treat your property with the highest level of care and respect.</p>
-          
-          <ul class="about-checklist">
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Residential homes, landlords &amp; light commercial properties</span>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Modern diagnostic tools for non-invasive leak detection</span>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Respectful, tidy technicians who protect your home</span>
-            </li>
-          </ul>
-
-          <div class="about-cta-group">
-            <a href="#contact" class="btn btn-primary">Schedule a Visit</a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="section process-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Simple &amp; Stress-Free</span>
-          <h2>How It Works</h2>
-          <p>Getting your plumbing or heating issue resolved takes just three straightforward steps.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card reveal">
-            <div class="step-number">01</div>
-            <h3>Contact Our Team</h3>
-            <p>Call us directly or fill out our quick online quote form with a brief description of your plumbing or heating need.</p>
-          </div>
-
-          <div class="step-card reveal">
-            <div class="step-number">02</div>
-            <h3>Get Your Free Quote</h3>
-            <p>We assess your requirements and provide a clear, upfront estimate with zero hidden charges before work starts.</p>
-          </div>
-
-          <div class="step-card reveal">
-            <div class="step-number">03</div>
-            <h3>Enjoy Professional Service</h3>
-            <p>Our technician arrives on schedule, completes the repair or installation cleanly, and tests everything thoroughly.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Customer Testimonials Section -->
-    <section class="section reviews-section" id="reviews">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Client Feedback</span>
-          <h2>What Our Customers Say</h2>
-          <p class="demo-disclaimer-inline">Note: The reviews below are fictional sample testimonials created for demonstration purposes.</p>
-        </div>
-
-        <div class="reviews-grid">
-          <!-- Review 1 -->
-          <article class="review-card reveal">
-            <div class="review-top">
-              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="sample-tag">Sample Demo Review</span>
-            </div>
-            <p class="review-text">"We had a burst pipe under the kitchen sink on a rainy evening. AquaFix responded quickly, isolated the leak right away, and replaced the damaged pipework cleanly. Very polite and fair pricing."</p>
-            <div class="reviewer-info">
-              <div class="reviewer-avatar">SM</div>
-              <div>
-                <strong>Sarah Mitchell</strong>
-                <span>Homeowner &bull; Oakridge District (Sample)</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Review 2 -->
-          <article class="review-card reveal">
-            <div class="review-top">
-              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="sample-tag">Sample Demo Review</span>
-            </div>
-            <p class="review-text">"Booked AquaFix for a new water heater installation and a couple of dripping bathroom faucets. They explained all our options clearly without any pushy upsells and left the utility closet spotless."</p>
-            <div class="reviewer-info">
-              <div class="reviewer-avatar">DT</div>
-              <div>
-                <strong>David Thornton</strong>
-                <span>Property Manager &bull; Westside (Sample)</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Review 3 -->
-          <article class="review-card reveal">
-            <div class="review-top">
-              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="sample-tag">Sample Demo Review</span>
-            </div>
-            <p class="review-text">"Our central heating radiators weren't warming up properly. Their heating technician diagnosed the circulation issue quickly and had the whole house warm again the same afternoon."</p>
-            <div class="reviewer-info">
-              <div class="reviewer-avatar">EC</div>
-              <div>
-                <strong>Emily Carter</strong>
-                <span>Homeowner &bull; Brookhaven (Sample)</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Areas Section -->
-    <section class="section areas-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Coverage Map</span>
-          <h2>Areas We Serve</h2>
-          <p>Local dispatch teams ready across metro neighborhoods and surrounding suburbs. <br><em class="demo-note">(Fictional sample service locations displayed for demo purposes)</em></p>
-        </div>
-
-        <div class="areas-grid">
-          <div class="area-card reveal">
-            <div class="area-pin" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3>Northside &amp; Oakridge</h3>
-            <p>Sample Location &bull; ZIP/Postcode: 10001 / NW1</p>
-          </div>
-
-          <div class="area-card reveal">
-            <div class="area-pin" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3>Central Metro &amp; Downtown</h3>
-            <p>Sample Location &bull; ZIP/Postcode: 10002 / SW1</p>
-          </div>
-
-          <div class="area-card reveal">
-            <div class="area-pin" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3>Westside &amp; Brookhaven</h3>
-            <p>Sample Location &bull; ZIP/Postcode: 10003 / W2</p>
-          </div>
-
-          <div class="area-card reveal">
-            <div class="area-pin" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3>Southvale &amp; Harbor View</h3>
-            <p>Sample Location &bull; ZIP/Postcode: 10004 / SE1</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Quote Form Section -->
-    <section class="section contact-section" id="contact">
-      <div class="container contact-grid">
-        <!-- Contact Information Side -->
-        <div class="contact-info-col reveal">
-          <span class="section-tag">Get In Touch</span>
-          <h2>Request Your Free, No-Obligation Quote</h2>
-          <p>Need fast plumbing assistance or planning an upcoming installation? Complete the form or reach out directly using the sample contact details below.</p>
-
-          <div class="contact-details-list">
-            <div class="contact-detail-item">
-              <div class="detail-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div>
-                <strong>Phone (Sample Demo)</strong>
-                <a href="tel:+15550192834">+1 (555) 019-2834</a>
-              </div>
-            </div>
-
-            <div class="contact-detail-item">
-              <div class="detail-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div>
-                <strong>Email (Sample Demo)</strong>
-                <a href="mailto:quotes@aquafix-demo.example">quotes@aquafix-demo.example</a>
-              </div>
-            </div>
-
-            <div class="contact-detail-item">
-              <div class="detail-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div>
-                <strong>Office Address (Sample Demo)</strong>
-                <span>120 Harbor Trade Way, Suite 4B (Sample Address)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-notice-box">
-            <strong>Demo Notice:</strong> All phone numbers, addresses, and form submissions on this page are simulated for portfolio showcase purposes and do not connect to an active plumbing dispatch center.
-          </div>
-        </div>
-
-        <!-- Quote Form Side -->
-        <div class="contact-form-col reveal">
-          <form id="quote-form" class="quote-form" novalidate>
-            <h3>Request a Free Quote</h3>
-            
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fullName">Full Name <span class="required">*</span></label>
-                <input type="text" id="fullName" name="fullName" placeholder="e.g., Alex Morgan" required />
-                <span class="error-msg" id="fullNameError"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Phone Number <span class="required">*</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g., (555) 234-5678" required />
-                <span class="error-msg" id="phoneError"></span>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">Email Address <span class="required">*</span></label>
-                <input type="email" id="email" name="email" placeholder="e.g., alex@example.com" required />
-                <span class="error-msg" id="emailError"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="postalCode">ZIP Code / Postcode <span class="required">*</span></label>
-                <input type="text" id="postalCode" name="postalCode" placeholder="e.g., 10001 or SW1A 1AA" required />
-                <span class="error-msg" id="postalCodeError"></span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="service">Select Service <span class="required">*</span></label>
-              <select id="service" name="service" required>
-                <option value="">-- Choose a Plumbing or Heating Service --</option>
-                <option value="Emergency Plumbing">Emergency Plumbing</option>
-                <option value="Drain Cleaning">Drain Cleaning</option>
-                <option value="Bathroom Plumbing">Bathroom Plumbing</option>
-                <option value="Water Heater Services">Water Heater Services</option>
-                <option value="Heating Services">Heating Services</option>
-                <option value="Pipe Installation & Repair">Pipe Installation &amp; Repair</option>
-              </select>
-              <span class="error-msg" id="serviceError"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Message / Project Details <span class="required">*</span></label>
-              <textarea id="message" name="message" rows="4" placeholder="Briefly describe your plumbing issue, preferred day, or installation needs..." required></textarea>
-              <span class="error-msg" id="messageError"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full btn-lg">Request a Free Quote</button>
-
-            <p class="form-disclaimer">
-              * Demo Simulation: Submitting this form validates your inputs locally and displays a confirmation preview. No data is transmitted to a live business.
-            </p>
-
-            <!-- Success Message Box -->
-            <div id="form-success" class="form-success" role="alert" hidden>
-              <div class="success-icon">✓</div>
-              <div>
-                <h4>Demo Quote Request Received!</h4>
-                <p id="form-success-text">Thank you! In a live deployment, your request would now be routed directly to the AquaFix dispatch team.</p>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <!-- Brand Column -->
-      <div class="footer-col">
-        <a href="#home" class="brand-logo footer-logo">
-          <span class="logo-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </span>
-          <span class="logo-text">
-            <strong>AquaFix</strong>
-            <small>Plumbing &amp; Heating</small>
-          </span>
-        </a>
-        <p class="footer-desc">Modern, reliable residential and commercial plumbing &amp; heating solutions. Built as a high-converting showcase template for plumbing businesses in the USA &amp; UK.</p>
-        <div class="social-links" aria-label="Social Media Links">
-          <a href="#footer" aria-label="Facebook (Demo)" title="Facebook (Demo)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="#footer" aria-label="Instagram (Demo)" title="Instagram (Demo)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a href="#footer" aria-label="LinkedIn (Demo)" title="LinkedIn (Demo)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#services">Our Services</a></li>
-          <li><a href="#reviews">Customer Reviews</a></li>
-          <li><a href="#contact">Request a Quote</a></li>
-        </ul>
-      </div>
-
-      <!-- Services Links -->
-      <div class="footer-col">
-        <h4>Plumbing Services</h4>
-        <ul class="footer-links">
-          <li><a href="#services">Emergency Plumbing</a></li>
-          <li><a href="#services">Drain Cleaning</a></li>
-          <li><a href="#services">Bathroom Plumbing</a></li>
-          <li><a href="#services">Water Heater Services</a></li>
-          <li><a href="#services">Heating &amp; Boiler Repair</a></li>
-          <li><a href="#services">Pipe Installation &amp; Repair</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact & Hours -->
-      <div class="footer-col">
-        <h4>Contact &amp; Hours (Demo)</h4>
-        <ul class="footer-contact">
-          <li><strong>Phone:</strong> (555) 019-2834</li>
-          <li><strong>Email:</strong> quotes@aquafix-demo.example</li>
-          <li><strong>Address:</strong> 120 Harbor Trade Way (Sample)</li>
-          <li class="hours-heading"><strong>Sample Business Hours:</strong></li>
-          <li>Mon – Fri: 7:00 AM – 7:00 PM</li>
-          <li>Saturday: 8:00 AM – 5:00 PM</li>
-          <li>Sunday: Emergency Callouts Only (Demo)</li>
-        </ul>
+      <ol class="why-list">
+        <li class="reveal"><span class="n">01</span><div><h3>Business-First Thinking</h3><p>We understand the problem and the goal before choosing any technology.</p></div></li>
+        <li class="reveal"><span class="n">02</span><div><h3>Creative Problem Solving</h3><p>Original ideas applied to practical business challenges.</p></div></li>
+        <li class="reveal"><span class="n">03</span><div><h3>Modern Technologies</h3><p>Current tools and frameworks chosen to fit the job.</p></div></li>
+        <li class="reveal"><span class="n">04</span><div><h3>Client-Focused Approach</h3><p>Clear communication and solutions built around your needs.</p></div></li>
+        <li class="reveal"><span class="n">05</span><div><h3>Quality-Driven Execution</h3><p>Careful, well-tested work from first design to final launch.</p></div></li>
+      </ol>
+    </div>
+  </section>
+ 
+  <section class="alt" id="stack">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Technology</span><h2>The Stack Behind Our Work</h2><p class="lead">The tools we use to design, build and connect digital solutions.</p></div>
+      <div class="grid g2">
+        <article class="card stack-card reveal"><h3>Frontend</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div></article>
+        <article class="card stack-card reveal"><h3>Backend</h3><div class="chips"><span>Node.js</span><span>Express</span><span>Python</span></div></article>
+        <article class="card stack-card reveal"><h3>AI &amp; Automation</h3><div class="chips"><span>OpenAI</span><span>Gemini</span><span>n8n</span><span>AI APIs</span></div></article>
+        <article class="card stack-card reveal"><h3>SEO</h3><div class="chips"><span>Google Search Console</span><span>Google Analytics</span><span>SEO tools</span></div></article>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>&copy; <span id="current-year">2026</span> AquaFix Plumbing &amp; Heating (Fictional Portfolio Demo). All rights reserved.</p>
-        <p class="footer-demo-tag">Sample business information shown — replace before production deployment.</p>
+  </section>
+ 
+  <section id="process">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Process</span><h2>From Idea to Working Solution.</h2></div>
+      <ol class="steps">
+        <li class="step reveal"><div class="dot">01</div><h3>Discover</h3><p>Understand the business, the problem and the outcome you want.</p></li>
+        <li class="step reveal"><div class="dot">02</div><h3>Analyze</h3><p>Review the current setup, audience and requirements.</p></li>
+        <li class="step reveal"><div class="dot">03</div><h3>Strategize</h3><p>Plan the right solution, structure and priorities.</p></li>
+        <li class="step reveal"><div class="dot">04</div><h3>Design &amp; Develop</h3><p>Create the interface and build the working solution.</p></li>
+        <li class="step reveal"><div class="dot">05</div><h3>Test &amp; Launch</h3><p>Check everything carefully, then go live properly.</p></li>
+        <li class="step reveal"><div class="dot">06</div><h3>Improve</h3><p>Refine the solution as real usage shows what to improve.</p></li>
+      </ol>
+    </div>
+  </section>
+ 
+  <section class="alt" id="team-preview">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">The people</span><h2>Meet Our Team</h2><p class="lead">The creative and technical minds behind TECH CLAIN.</p></div>
+      <div class="grid g3" id="team-preview-grid"></div>
+      <div class="btn-center reveal"><a class="btn btn-primary" href="#/about">Meet Our Team</a></div>
+    </div>
+  </section>
+ 
+  <div data-cta></div>
+</div>
+ 
+<!-- ================= ABOUT ================= -->
+<div class="page" id="page-about" data-title="About Us | TECH CLAIN" data-desc="Meet the people behind TECH CLAIN: creative thinking, technical expertise and business-focused strategy for modern digital solutions.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About TECH CLAIN</span>
+      <h1>Meet the People Behind TECH CLAIN.</h1>
+      <p class="lead">TECH CLAIN brings together creative thinking, technical expertise, and business-focused strategies to deliver modern digital solutions.</p>
+    </div>
+  </section>
+ 
+  <section>
+    <div class="container" id="team-profiles"></div>
+  </section>
+ 
+  <section class="alt">
+    <div class="container reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>Technology, creativity and business thinking in one place.</h2>
+      <p class="text-block">TECH CLAIN is a digital agency that brings technology, creativity and business strategy together. We work across websites, design, AI and automation, and search visibility, with one goal: digital work that helps a business move forward.</p>
+    </div>
+  </section>
+ 
+  <section class="mv">
+    <div class="container grid g2">
+      <div class="card reveal"><div class="icon-box" data-icon="target"></div><h3>Our Mission</h3><p>To empower businesses through creative, reliable, and innovative digital solutions.</p></div>
+      <div class="card reveal"><div class="icon-box" data-icon="eye"></div><h3>Our Vision</h3><p>To become a trusted digital technology partner for businesses seeking meaningful growth and innovation.</p></div>
+    </div>
+  </section>
+ 
+  <section class="alt">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Our Values</span><h2>How We Work</h2></div>
+      <div class="grid g-auto">
+        <div class="card reveal"><div class="icon-box" data-icon="quality"></div><h3>Professionalism</h3><p>Reliable, organised and respectful in every project.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="creative"></div><h3>Innovation</h3><p>Fresh thinking and modern technology.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="shield"></div><h3>Trust</h3><p>Honest communication and clear expectations.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="tech"></div><h3>Quality</h3><p>Careful work from design to launch.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="users"></div><h3>Client Focus</h3><p>Solutions shaped around your business goals.</p></div>
       </div>
     </div>
-  </footer>
-
-  <!-- Floating Action Buttons (WhatsApp + Back to Top) -->
-  <div class="floating-widgets">
-    <a href="#" id="whatsapp-btn" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (Demo)" title="WhatsApp Demo Contact">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-      <span class="whatsapp-tooltip">WhatsApp (Demo)</span>
-    </a>
-
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-  </div>
-
-  <!-- Main Script -->
-  <script src="main.js"></script>
+  </section>
+ 
+  <section>
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Our Expertise</span><h2>What We Bring Together</h2></div>
+      <div class="grid g-auto">
+        <div class="card reveal"><div class="icon-box" data-icon="code"></div><h3>Web Development</h3><p>Fast, scalable builds.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="design"></div><h3>Web Design</h3><p>Clear, modern interfaces.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="ai"></div><h3>AI Solutions</h3><p>Smart automation.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="seo"></div><h3>SEO</h3><p>Better visibility.</p></div>
+        <div class="card reveal"><div class="icon-box" data-icon="strategy"></div><h3>Digital Strategy</h3><p>Goal-driven planning.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <div data-cta></div>
+</div>
+ 
+<!-- ================= SERVICES ================= -->
+<div class="page" id="page-services" data-title="Services | TECH CLAIN" data-desc="Web development, web design, AI solutions and SEO services from TECH CLAIN.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Services</span>
+      <h1>Digital Services Built Around Your Business.</h1>
+      <p class="lead">Web development, web design, AI solutions and SEO, working together as one connected digital strategy.</p>
+    </div>
+  </section>
+ 
+  <section id="web-development" class="svc-section"><div class="container service">
+    <div class="s-info reveal"><span class="num">Service 01</span><h2>Web Development</h2>
+      <p class="lead">We develop fast, responsive and scalable websites and web applications, tailored to how your business works and built to grow with it.</p>
+      <ul class="feat">
+        <li><div><strong>Business Websites</strong><span>Clear company sites that present your brand and generate enquiries.</span></div></li>
+        <li><div><strong>E-commerce Websites</strong><span>Online stores with product browsing, cart and ordering flows.</span></div></li>
+        <li><div><strong>Frontend Development</strong><span>Responsive interfaces built with HTML, CSS, JavaScript and React.</span></div></li>
+        <li><div><strong>Backend Development</strong><span>APIs and server logic with Node.js and Express.</span></div></li>
+        <li><div><strong>Custom Web Applications</strong><span>Dashboards, portals and tools built around your process.</span></div></li>
+      </ul></div>
+    <div class="s-visual reveal" data-mock="dash" aria-hidden="true"></div>
+  </div></section>
+ 
+  <section id="web-design" class="alt svc-section"><div class="container service flip">
+    <div class="s-info reveal"><span class="num">Service 02</span><h2>Web Design</h2>
+      <p class="lead">We create visually engaging, user-focused digital experiences where design decisions are guided by clarity, usability and your brand.</p>
+      <ul class="feat">
+        <li><div><strong>UI/UX Design</strong><span>Interfaces planned around how people actually use them.</span></div></li>
+        <li><div><strong>Responsive Design</strong><span>Layouts that work across desktop, tablet and mobile.</span></div></li>
+        <li><div><strong>Landing Pages</strong><span>Focused pages built to turn visitors into enquiries.</span></div></li>
+        <li><div><strong>Website Redesign</strong><span>Modernising an existing site while keeping what works.</span></div></li>
+        <li><div><strong>User Experience Optimization</strong><span>Smoothing navigation, forms and key journeys.</span></div></li>
+      </ul></div>
+    <div class="s-visual reveal" data-mock="wire" aria-hidden="true"></div>
+  </div></section>
+ 
+  <section id="ai-solutions" class="svc-section"><div class="container service">
+    <div class="s-info reveal"><span class="num">Service 03</span><h2>AI Solutions</h2>
+      <p class="lead">We help businesses adopt intelligent technology and automate repetitive processes, so teams can spend more time on work that matters.</p>
+      <ul class="feat">
+        <li><div><strong>AI Agents</strong><span>Assistants that carry out tasks across your tools.</span></div></li>
+        <li><div><strong>AI Chatbots</strong><span>Chat experiences that answer common questions around the clock.</span></div></li>
+        <li><div><strong>Business Automation</strong><span>Repetitive processes handled without manual hand-offs.</span></div></li>
+        <li><div><strong>n8n Workflows</strong><span>Connected workflows for alerts, routing and data flow.</span></div></li>
+        <li><div><strong>AI Integrations</strong><span>Adding AI features to the software you already use.</span></div></li>
+      </ul></div>
+    <div class="s-visual reveal" data-mock="flow" aria-hidden="true"></div>
+  </div></section>
+ 
+  <section id="seo-optimization" class="alt svc-section"><div class="container service flip">
+    <div class="s-info reveal"><span class="num">Service 04</span><h2>SEO</h2>
+      <p class="lead">We help businesses improve their online visibility through strategic search engine optimization, making it easier for the right customers to find you.</p>
+      <ul class="feat">
+        <li><div><strong>Technical SEO</strong><span>Crawlability, speed and structure that search engines can read.</span></div></li>
+        <li><div><strong>On-Page SEO</strong><span>Titles, headings and content aligned with search intent.</span></div></li>
+        <li><div><strong>Off-Page SEO</strong><span>Building authority beyond your own website.</span></div></li>
+        <li><div><strong>Keyword Research</strong><span>Finding the terms your customers actually search for.</span></div></li>
+        <li><div><strong>Content Optimization</strong><span>Improving existing content so it ranks and reads well.</span></div></li>
+      </ul></div>
+    <div class="s-visual reveal" data-mock="seo" aria-hidden="true"></div>
+  </div></section>
+ 
+  <div data-cta></div>
+</div>
+ 
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact" data-title="Contact Us | TECH CLAIN" data-desc="Have a project, business challenge or digital idea? Connect with the TECH CLAIN team.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Let's Talk About Your Next Digital Move.</h1>
+      <p class="lead">Have a project, business challenge, or digital idea? Connect with the TECH CLAIN team.</p>
+    </div>
+  </section>
+ 
+  <section>
+    <div class="container contact-grid">
+      <div class="reveal">
+        <div class="card info-item"><div class="icon-box" data-icon="mail"></div><div><small>Official Agency Email</small><a data-email href="#"></a></div></div>
+        <div class="card info-item"><div class="icon-box" data-icon="linkedin"></div><div><small>LinkedIn</small><a data-linkedin href="#" target="_blank" rel="noopener">TECH CLAIN on LinkedIn</a></div></div>
+        <div class="card info-item" id="wa-item" hidden><div class="icon-box" data-icon="whatsapp"></div><div><small>WhatsApp</small><a id="wa-link" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>
+      </div>
+ 
+      <form id="contact-form" class="card reveal" novalidate>
+        <div class="field"><label for="name">Full Name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="error" role="alert"></p></div>
+        <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" required><p class="error" role="alert"></p></div>
+        <div class="field"><label for="company">Company Name</label><input id="company" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="service">Service Interested In</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Web Development</option><option>Web Design</option><option>AI Solutions</option><option>SEO</option><option>Other</option>
+          </select><p class="error" role="alert"></p></div>
+        <div class="field"><label for="message">Project Details</label><textarea id="message" name="message" required></textarea><p class="error" role="alert"></p></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-note">A few lines is enough. We'll reply by email.</p>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</div>
+ 
+</main>
+ 
+<div id="site-footer"></div>
+ 
+<script>
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  email: "agency@example.com",                              // TODO: official agency email
+  linkedin: "https://www.linkedin.com/company/tech-clain",  // TODO: real LinkedIn URL
+  whatsapp: "",                                             // optional: digits only with country code, e.g. "923001234567". Empty = hidden
+  formEndpoint: "https://formspree.io/f/YOUR_FORM_ID"       // TODO: Formspree endpoint
+};
+ 
+/* Team: edit name, role, skills and intro for each member.
+   Skills must come from: SEO, Business Development, Web Development, Web Design, Customer Service, Lead Generation
+   Photos: assets/images/team-1.jpg, team-2.jpg, team-3.jpg */
+const TEAM = [
+  { name: "Team Member Name", role: "Professional Designation", skills: ["Skill 1", "Skill 2", "Skill 3"], intro: "Short professional introduction goes here.", photo: "assets/images/team-1.jpg" },
+  { name: "Team Member Name", role: "Professional Designation", skills: ["Skill 1", "Skill 2", "Skill 3"], intro: "Short professional introduction goes here.", photo: "assets/images/team-2.jpg" },
+  { name: "Team Member Name", role: "Professional Designation", skills: ["Skill 1", "Skill 2", "Skill 3"], intro: "Short professional introduction goes here.", photo: "assets/images/team-3.jpg" }
+];
+/* ==================================== */
+ 
+const P = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS = {
+  code: P('<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'),
+  design: P('<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5" opacity=".6"/>'),
+  ai: P('<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 7V3M9 12v2M15 12v2M2 12v3M22 12v3"/>'),
+  seo: P('<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5M8 12l2-2 2 2 2-3"/>'),
+  strategy: P('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'),
+  tech: P('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/><rect x="9" y="9" width="6" height="6"/>'),
+  creative: P('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/>'),
+  quality: P('<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+  shield: P('<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/>'),
+  users: P('<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.5-5-4-5.7"/>'),
+  mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+  target: P('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  eye: P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  monitor: P('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  searchx: P('<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5M8.5 8.5l5 5M13.5 8.5l-5 5"/>'),
+  gear: P('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
+  clock: P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  whatsapp: P('<path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.5L3 21Z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9Z"/>'),
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.6V9h3.5v11.5Z"/></svg>',
+  menu: P('<path d="M3 6h18M3 12h18M3 18h18"/>')
+};
+const LOGO = `<a href="#/home" class="logo" aria-label="TECH CLAIN home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M12 7v13"/></svg></span>TECH CLAIN</a>`;
+const PAGES = [["home","Home"],["about","About Us"],["services","Services"],["contact","Contact"]];
+ 
+/* ---------- Mockup artwork (SVG, theme colours come from CSS tokens) ---------- */
+const FRAME = '<rect class="m-win" x="1" y="1" width="398" height="258" rx="14"/><path class="m-bar" d="M1 15A14 14 0 0 1 15 1h370a14 14 0 0 1 14 14v16H1Z"/><circle class="m-acc" cx="18" cy="16" r="4"/><circle class="m-mut" cx="32" cy="16" r="4"/><circle class="m-mut" cx="46" cy="16" r="4"/><rect class="m-mut" x="120" y="9" width="160" height="14" rx="7"/>';
+const node = (x, y, w, label) => `<rect class="m-card" x="${x}" y="${y}" width="${w}" height="38" rx="9"/><rect class="m-acc" x="${x + 10}" y="${y + 10}" width="6" height="18" rx="3"/><text class="m-txt" x="${x + 24}" y="${y + 23}">${label}</text>`;
+const BODY = {
+  site: () => `<rect class="m-ink" x="28" y="58" width="140" height="10" rx="5"/><rect class="m-ink" x="28" y="76" width="104" height="10" rx="5"/><rect class="m-mut" x="28" y="100" width="150" height="6" rx="3"/><rect class="m-mut" x="28" y="113" width="124" height="6" rx="3"/><rect class="m-acc" x="28" y="134" width="68" height="22" rx="7"/><rect class="m-card" x="104" y="134" width="68" height="22" rx="7"/><rect class="m-soft" x="216" y="48" width="156" height="120" rx="12"/><circle class="m-acc" cx="276" cy="92" r="20" opacity=".9"/><rect class="m-card" x="236" y="126" width="116" height="10" rx="5"/><rect class="m-acc" x="236" y="144" width="60" height="8" rx="4" opacity=".6"/>` +
+    [28, 148, 268].map(x => `<rect class="m-card" x="${x}" y="184" width="104" height="56" rx="10"/><rect class="m-acc" x="${x + 12}" y="198" width="30" height="6" rx="3"/><rect class="m-mut" x="${x + 12}" y="212" width="70" height="5" rx="2.5"/><rect class="m-mut" x="${x + 12}" y="222" width="50" height="5" rx="2.5"/>`).join(""),
+  shop: () => `<rect class="m-ink" x="28" y="42" width="60" height="8" rx="4"/><circle cx="372" cy="46" r="8" class="m-sm"/>` +
+    [0, 1, 2, 3].map(i => { const x = 28 + i * 88; return `<rect class="m-card" x="${x}" y="62" width="80" height="176" rx="10"/><rect class="m-soft" x="${x + 8}" y="70" width="64" height="70" rx="8"/><circle class="m-acc" cx="${x + 40}" cy="105" r="14" opacity=".85"/><rect class="m-ink" x="${x + 8}" y="152" width="52" height="6" rx="3"/><rect class="m-mut" x="${x + 8}" y="164" width="36" height="5" rx="2.5"/><rect class="m-acc" x="${x + 8}" y="196" width="64" height="20" rx="6"/>`; }).join(""),
+  dash: () => `<rect class="m-card" x="14" y="42" width="68" height="204" rx="10"/>` +
+    [0, 1, 2, 3, 4].map(i => `<rect class="${i ? "m-mut" : "m-acc"}" x="26" y="${58 + i * 24}" width="${i ? 36 : 44}" height="7" rx="3.5"/>`).join("") +
+    [0, 1, 2].map(i => `<rect class="m-card" x="${96 + i * 96}" y="44" width="88" height="46" rx="9"/><rect class="m-mut" x="${106 + i * 96}" y="55" width="34" height="5" rx="2.5"/><rect class="${i === 0 ? "m-acc" : "m-ink"}" x="${106 + i * 96}" y="69" width="52" height="9" rx="4.5"/>`).join("") +
+    `<rect class="m-card" x="96" y="100" width="190" height="146" rx="10"/><polyline class="m-sa" points="110,222 144,198 178,208 212,168 246,180 274,134"/><rect class="m-card" x="296" y="100" width="88" height="146" rx="10"/>` +
+    [0, 1, 2, 3, 4].map(i => `<rect class="m-mut" x="306" y="${114 + i * 24}" width="68" height="6" rx="3"/><rect class="m-soft" x="306" y="${124 + i * 24}" width="${40 + (i * 13) % 28}" height="6" rx="3"/>`).join(""),
+  flow: () => `<path class="m-sa" stroke-width="1.8" d="M94 129H118M188 129H212M282 129C297 129 297 85 312 85M282 129C297 129 297 173 312 173"/>` +
+    node(24, 110, 70, "Webhook") + node(118, 110, 70, "AI score") + node(212, 110, 70, "Route") + node(312, 66, 70, "Notify") + node(312, 154, 70, "CRM") +
+    `<rect class="m-mut" x="24" y="210" width="120" height="6" rx="3"/><rect class="m-soft" x="24" y="224" width="200" height="6" rx="3"/>`,
+  chat: () => `<rect class="m-card" x="28" y="50" width="206" height="44" rx="12"/><rect class="m-mut" x="42" y="62" width="130" height="6" rx="3"/><rect class="m-mut" x="42" y="76" width="90" height="6" rx="3"/>` +
+    `<rect class="m-acc" x="166" y="106" width="206" height="44" rx="12"/><rect x="180" y="118" width="120" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="180" y="132" width="150" height="6" rx="3" fill="#fff" opacity=".7"/>` +
+    `<rect class="m-card" x="28" y="162" width="226" height="44" rx="12"/><rect class="m-mut" x="42" y="174" width="160" height="6" rx="3"/><rect class="m-mut" x="42" y="188" width="110" height="6" rx="3"/>` +
+    `<rect class="m-card" x="28" y="218" width="344" height="28" rx="14"/><circle class="m-acc" cx="354" cy="232" r="9"/>`,
+  seo: () => `<rect class="m-card" x="28" y="44" width="344" height="30" rx="15"/><circle cx="46" cy="59" r="6" class="m-sa" stroke-width="2"/><path class="m-sa" stroke-width="2" d="m51 64 6 6"/><rect class="m-mut" x="70" y="55" width="120" height="7" rx="3.5"/>` +
+    `<rect class="m-card" x="28" y="88" width="344" height="154" rx="12"/>` +
+    [40, 62, 54, 88, 104, 120].map((h, i) => `<rect class="${i === 5 ? "m-acc" : "m-soft"}" x="${52 + i * 52}" y="${226 - h}" width="32" height="${h}" rx="6"/>`).join("") +
+    `<polyline class="m-sa" points="68,190 120,172 172,178 224,150 276,138 328,114"/>`,
+  wire: () => `<rect class="m-card" x="28" y="44" width="212" height="198" rx="12"/><rect class="m-mut" x="42" y="58" width="184" height="16" rx="6"/><rect class="m-soft" x="42" y="86" width="184" height="66" rx="8"/><path class="m-sm" d="M42 86 226 152M226 86 42 152"/><rect class="m-ink" x="42" y="166" width="110" height="8" rx="4"/><rect class="m-mut" x="42" y="182" width="160" height="5" rx="2.5"/><rect class="m-acc" x="42" y="206" width="64" height="20" rx="6"/>` +
+    `<circle class="m-acc" cx="290" cy="76" r="18"/><circle class="m-soft" cx="336" cy="76" r="18"/><circle class="m-ink" cx="290" cy="124" r="18"/><circle class="m-mut" cx="336" cy="124" r="18"/>` +
+    `<path class="m-sa" stroke-width="2" d="M262 220C292 168 336 238 372 178"/><rect x="256" y="214" width="10" height="10" fill="#fff" stroke="var(--accent)" stroke-width="1.5"/><rect x="367" y="173" width="10" height="10" fill="#fff" stroke="var(--accent)" stroke-width="1.5"/>`
+};
+const mock = (t) => `<svg viewBox="0 0 400 260" fill="none" role="presentation">${FRAME}${BODY[t]()}</svg>`;
+const mockAt = (t, x, y, w) => mock(t).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${w * .65}" `);
+const heroArt = () => `<svg viewBox="0 0 540 380" fill="none" role="presentation">${mockAt("site", 0, 0, 360)}${mockAt("dash", 170, 118, 370)}</svg>`;
+ 
+/* ---------- Page chrome ---------- */
+function renderChrome() {
+  const links = PAGES.map(([id, t]) => `<li><a href="#/${id}" data-nav="${id}">${t}</a></li>`).join("");
+  document.getElementById("site-header").innerHTML = `
+    <header class="site"><div class="container nav">${LOGO}
+      <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">${ICONS.menu}</button>
+      <div class="nav-right" id="nav-right"><ul>${links}</ul><a class="btn btn-primary" href="#/contact">Let's Connect</a></div>
+    </div></header>`;
+  const fl = PAGES.map(([id, t]) => `<li><a href="#/${id}">${t}</a></li>`).join("");
+  document.getElementById("site-footer").innerHTML = `
+    <footer class="site"><div class="container">
+      <div class="foot-grid">
+        <div>${LOGO}<p>Technology. Creativity. Digital Growth. TECH CLAIN builds modern websites, intelligent AI solutions and strategic SEO for businesses.</p></div>
+        <div><h4>Navigate</h4><ul>${fl}</ul></div>
+        <div><h4>Connect</h4><ul>
+          <li><a href="${CONFIG.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li></ul></div>
+      </div>
+      <p class="copy">&copy; ${new Date().getFullYear()} TECH CLAIN. All rights reserved.</p>
+    </div></footer>`;
+  const btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav-right");
+  btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+  nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+}
+ 
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const photoHtml = m => `<div class="photo"><div class="ph">${ICONS.users}</div><img src="${esc(m.photo)}" alt="${esc(m.name)}" width="800" height="1000" loading="lazy"></div>`;
+ 
+function renderTeam() {
+  document.getElementById("team-preview-grid").innerHTML = TEAM.map(m => `
+    <article class="card team-card reveal">${photoHtml(m)}
+      <div class="team-body"><h3>${esc(m.name)}</h3><p class="role">${esc(m.role)}</p></div></article>`).join("");
+  document.getElementById("team-profiles").innerHTML = TEAM.map(m => `
+    <article class="profile reveal">
+      <div class="p-photo">${photoHtml(m)}</div>
+      <div><span class="eyebrow">Team</span><h3>${esc(m.name)}</h3><p class="role">${esc(m.role)}</p>
+        <p class="intro">${esc(m.intro)}</p>
+        <div class="chips">${m.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
+    </article>`).join("");
+  document.querySelectorAll(".photo img").forEach(img => img.addEventListener("error", () => img.remove()));
+}
+ 
+function hydrate() {
+  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = ICONS[el.dataset.icon] || ""; });
+  document.querySelectorAll("[data-mock]").forEach(el => { el.classList.add("mock"); el.innerHTML = mock(el.dataset.mock); });
+  document.querySelectorAll("[data-hero]").forEach(el => { el.innerHTML = heroArt(); });
+  document.querySelectorAll("[data-cta]").forEach(el => {
+    el.outerHTML = `<section class="cta"><div class="container reveal"><h2>Have a Digital Vision? Let's Make It Happen.</h2><a class="btn btn-primary" href="#/contact">Contact TECH CLAIN</a></div></section>`;
+  });
+  document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; el.textContent = CONFIG.email; });
+  document.querySelectorAll("[data-linkedin]").forEach(el => { el.href = CONFIG.linkedin; });
+  const wa = CONFIG.whatsapp.replace(/\D/g, "");
+  if (wa) { document.getElementById("wa-item").hidden = false; document.getElementById("wa-link").href = "https://wa.me/" + wa; }
+}
+ 
+/* ---------- Portfolio filters ---------- */
+function initFilters() {
+  const btns = document.querySelectorAll(".filter");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    const f = b.dataset.f;
+    document.querySelectorAll(".work-card").forEach(c => { c.hidden = !(f === "all" || c.dataset.cat === f); });
+  }));
+}
+ 
+/* ---------- Router: #/home  #/home/work  #/about  #/services  #/services/web-design  #/contact ---------- */
+let io;
+function route() {
+  const parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
+  let id = parts[0];
+  if (!PAGES.some(p => p[0] === id)) id = "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + id));
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    const on = a.dataset.nav === id;
+    a.classList.toggle("active", on);
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  const page = document.getElementById("page-" + id);
+  document.title = page.dataset.title;
+  document.querySelector('meta[name="description"]').setAttribute("content", page.dataset.desc);
+  const target = parts[1] && document.getElementById(parts[1]);
+  if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 80);
+  else window.scrollTo(0, 0);
+  page.querySelectorAll(".reveal:not(.show)").forEach(el => io.observe(el));
+}
+ 
+function initReveal() {
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); }
+  }), { threshold: .1 });
+}
+ 
+/* ---------- Contact form ---------- */
+function initForm() {
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  const rules = {
+    name: v => v.trim().length >= 2 || "Please enter your full name.",
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Please enter a valid email address.",
+    service: v => v !== "" || "Please choose a service.",
+    message: v => v.trim().length >= 10 || "Please write at least 10 characters."
+  };
+  const check = (f) => {
+    const rule = rules[f.name]; if (!rule) return true;
+    const r = rule(f.value), wrap = f.closest(".field");
+    wrap.classList.toggle("invalid", r !== true);
+    wrap.querySelector(".error").textContent = r === true ? "" : r;
+    return r === true;
+  };
+  form.querySelectorAll("input,select,textarea").forEach(f => f.addEventListener("blur", () => check(f)));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ok = [...form.elements].filter(f => f.name).map(check).every(Boolean);
+    if (!ok || form.elements._gotcha.value) return;
+    status.className = "form-status"; status.textContent = "Sending...";
+    try {
+      const res = await fetch(CONFIG.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error();
+      form.reset(); status.className = "form-status ok"; status.textContent = "Thank you. Your message has been sent. We'll be in touch soon.";
+    } catch {
+      status.className = "form-status fail";
+      status.innerHTML = `Something went wrong. Please email us at <a href="mailto:${CONFIG.email}" style="text-decoration:underline">${CONFIG.email}</a>.`;
+    }
+  });
+}
+ 
+renderChrome();
+hydrate();
+renderTeam();
+initReveal();
+initFilters();
+initForm();
+window.addEventListener("hashchange", route);
+route();
+</script>
 </body>
 </html>
+ 
